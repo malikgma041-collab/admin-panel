@@ -1,1 +1,116 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #101827;
+  color: white;
+}
+.container {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.card {
+  background: #1e293b;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 18px;
+}
+h1 { color: #38bdf8; }
+input, textarea, button {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: none;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+button {
+  background: #0284c7;
+  color: white;
+  font-weight: bold;
+}
+#dashboard { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card" id="login">
+<h1>ADMIN PANEL</h1>
+<p>Welcome to Admin Panel</p>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p id="error"></p>
+</div>
+
+<div id="dashboard">
+<div class="card">
+<h1>Dashboard</h1>
+<p>Welcome Admin!</p>
+<p>Status: Active</p>
+</div>
+
+<div class="card">
+<h2>APK Management</h2>
+<p>Manage your applications</p>
+</div>
+
+<div class="card">
+<h2>Dialog Management</h2>
+<input id="title" placeholder="Dialog Title">
+<textarea id="message" placeholder="Dialog Message"></textarea>
+<input id="btn" placeholder="Button Text">
+<button onclick="preview()">Preview Dialog</button>
+<div id="result"></div>
+</div>
+
+<button onclick="logout()">LOGOUT</button>
+</div>
+</div>
+
+<script>
+function login() {
+  let u = document.getElementById("username").value;
+  let p = document.getElementById("password").value;
+
+  if (u === "admin" && p === "1234") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+  } else {
+    document.getElementById("error").innerText = "Wrong Login Details";
+  }
+}
+
+function preview() {
+  let r = document.getElementById("result");
+  r.replaceChildren();
+
+  let h = document.createElement("h3");
+  h.textContent = document.getElementById("title").value;
+
+  let p = document.createElement("p");
+  p.textContent = document.getElementById("message").value;
+
+  let b = document.createElement("button");
+  b.textContent = document.getElementById("btn").value;
+
+  r.append(h, p, b);
+}
+
+function logout() {
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("login").style.display = "block";
+}
+</script>
+</body>
+</html>
+
